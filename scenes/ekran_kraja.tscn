@@ -1,0 +1,85 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ekran_kraja.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/tema.tres" id="2"]
+
+[node name="EkranKraja" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Pozadina" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.08, 0.13, 0.80)
+mouse_filter = 2
+
+[node name="Sredina" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Sredina"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="Rub" type="MarginContainer" parent="Sredina/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Sadrzaj" type="VBoxContainer" parent="Sredina/Panel/Rub"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Naslov" type="Label" parent="Sredina/Panel/Rub/Sadrzaj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.43, 1)
+theme_override_font_sizes/font_size = 38
+text = "Pobjeda!"
+horizontal_alignment = 1
+
+[node name="Opis" type="Label" parent="Sredina/Panel/Rub/Sadrzaj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.89, 0.87, 1)
+theme_override_font_sizes/font_size = 20
+text = "Osvojeni bodovi: 0"
+horizontal_alignment = 1
+
+[node name="Ponovno" type="Button" parent="Sredina/Panel/Rub/Sadrzaj"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Izbornik")
+focus_neighbor_bottom = NodePath("../Izbornik")
+focus_next = NodePath("../Izbornik")
+focus_previous = NodePath("../Izbornik")
+text = "Igraj ponovno"
+
+[node name="Izbornik" type="Button" parent="Sredina/Panel/Rub/Sadrzaj"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Ponovno")
+focus_neighbor_bottom = NodePath("../Ponovno")
+focus_next = NodePath("../Ponovno")
+focus_previous = NodePath("../Ponovno")
+text = "Glavni izbornik"
+
+[connection signal="pressed" from="Sredina/Panel/Rub/Sadrzaj/Ponovno" to="." method="_na_ponovno"]
+[connection signal="pressed" from="Sredina/Panel/Rub/Sadrzaj/Izbornik" to="." method="_na_izbornik"]

@@ -1,0 +1,20 @@
+# Godot cache
+.godot/
+.import/
+# Exported builds
+build/
+builds/
+export/
+exports/
+*.exe
+*.pck
+*.apk
+*.aab
+*.x86_64
+*.dmg
+*.app/
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
